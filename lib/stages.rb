@@ -7,6 +7,7 @@
 # entries: [[パターン候補配列, 問題数], ...]。候補が複数なら等確率で 1 つ選ぶ。
 # constraints: [[コスト関数, 上限], ...]。1 回内で総コストを上限以下に調整する。
 # special: :kuku のステージは問題数・並び順・回数が固定(CLI 指定を無視)。
+# dial: 時計(よみ)で文字盤に書く数字(CLOCK_DIALS のキー。既定は :all)。
 STAGES = {
   'S1-1-1' => { scale: :large, constraints: [[COST_ONES, 2]],
                 entries: [[%w[P1-1-1], 10]] },
@@ -68,11 +69,21 @@ STAGES = {
   'S3-1-3' => { scale: :small, constraints: CONSTR_CLOCK,
                 entries: [[%w[P4-1-2], 1], [%w[P4-1-3], 3]] },
   'S3-1-4' => { scale: :small, constraints: CONSTR_CLOCK,
+                entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
+  # よみ5・よみ6 は出題はよみ4 と同じで、文字盤の数字だけを減らす(dial)。
+  'S3-1-5' => { scale: :small, constraints: CONSTR_CLOCK, dial: :quarter,
+                entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
+  'S3-1-6' => { scale: :small, constraints: CONSTR_CLOCK, dial: :twelve,
                 entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] }
 }.freeze
 
 def stage_num(stage)
   stage[:entries].sum { |_pats, count| count }
+end
+
+# 時計盤に書く数字(ステージの :dial。指定が無ければ 1〜12 を全部書く)。
+def stage_dial(stage)
+  CLOCK_DIALS[stage[:dial] || DEFAULT_CLOCK_DIAL]
 end
 
 # ステージの出題形式(:mental / :column)。九九(entries 無し)は暗算。

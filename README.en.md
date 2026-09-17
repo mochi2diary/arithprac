@@ -91,6 +91,10 @@ These, too, were made as an experiment...
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-en-prev.pdf)
 - Hours with any minutes
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-en-prev.pdf)
+- Hours with any minutes (only 3, 6, 9 and 12 on the dial)
+    - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-en-prev.pdf)
+- Hours with any minutes (only 12 on the dial)
+    - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-en-prev.pdf)
 
 ## In closing
 

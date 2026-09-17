@@ -131,6 +131,12 @@ CLOCK_LAYOUT = {
   rpad_x: 3,     # リージョン内の左右の余白
   rpad_y: 3      # 同・上下の余白
 }.freeze
+# 時計盤に書く数字。ステージの :dial で選ぶ(既定は :all = 1〜12 を全部書く)。
+# 数字を減らすほど、目盛りと針だけで時刻を読む必要があり難しくなる。
+CLOCK_DIALS = { all: (1..12).to_a.freeze, quarter: [3, 6, 9, 12].freeze,
+                twelve: [12].freeze }.freeze
+DEFAULT_CLOCK_DIAL = :all
+
 # 解答ページの寸法。答えが「0 じ(12 じ) 55 ふん」のように長い(10pt で 33.6mm)ため
 # 欄幅を広くとり、そのぶん番号欄を詰めて他の形式と同じ横 4 回分に収める。
 # ブロック幅 = anspad 2mm × 2 + 番号欄 + 答えの欄幅 = 45mm。

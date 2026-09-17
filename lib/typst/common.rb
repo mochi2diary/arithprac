@@ -140,13 +140,15 @@ def typ_problem_pages(sets, num, kind, scale)
   out
 end
 
-def build_typst(sets, num, title_text, stage_name, scale, form, tag)
+# dial: 時計盤に書く数字(時計以外では使わない)。
+def build_typst(sets, num, title_text, stage_name, scale, form, tag,
+                dial = CLOCK_DIALS[DEFAULT_CLOCK_DIAL])
   kind = prob_kind(form, scale)
   out = +''
   out << typ_preamble(title_text, stage_name, form, tag)
   out << case form
          when :column then typ_column_defs(scale) + typ_region_defs(num)
-         when :clock  then typ_clock_face_defs + typ_clock_defs + typ_region_defs(num)
+         when :clock  then typ_clock_face_defs(dial) + typ_clock_defs + typ_region_defs(num)
          else typ_mental_defs(scale)
          end
   out << typ_answer_defs(scale, form)

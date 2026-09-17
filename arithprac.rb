@@ -123,6 +123,7 @@ end
 stage_name = nil  # ステージ指定時のみサブタイトルを「第N回」の左に表示する
 scale = DEFAULT_SCALE
 form = :mental    # 出題形式(:mental=暗算 / :column=筆算)
+dial = CLOCK_DIALS[DEFAULT_CLOCK_DIAL]  # 時計盤に書く数字(ステージが指定する)
 
 if options[:stage]
   key = options[:stage].upcase
@@ -133,6 +134,7 @@ if options[:stage]
   stage_name = stage_subtitle(key)
   scale = stage[:scale] # ステージ指定時は --scale を無視しステージ固有スケールを使う
   form = stage_form(stage)
+  dial = stage_dial(stage)
 
   if stage[:special] == :kuku
     # 九九: 問題数・並び順・回数(4)が固定。--pages も無視。
@@ -212,7 +214,7 @@ typ_path = pdf_path.sub(/\.pdf\z/i, '.typ')
 # 大見出しは出題形式で決まる。
 title_text = { column: t(:title_column), clock: t(:title_clock) }.fetch(form, t(:title_mental))
 
-File.write(typ_path, build_typst(sets, num, title_text, stage_name, scale, form, tag))
+File.write(typ_path, build_typst(sets, num, title_text, stage_name, scale, form, tag, dial))
 puts t(:info_typ, path: typ_path)
 
 if system('typst', 'compile', typ_path, pdf_path)

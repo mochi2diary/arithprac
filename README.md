@@ -91,6 +91,10 @@
     - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-prev.pdf)
 - ○時○○分
     - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-prev.pdf)
+- ○時○○分（文字盤の数字は3・6・9・12のみ）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-prev.pdf)
+- ○時○○分（文字盤の数字は12のみ）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-prev.pdf)
 
 ## おわりに
 

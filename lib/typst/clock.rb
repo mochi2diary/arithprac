@@ -2,7 +2,8 @@
 
 # Typst 生成: 時計盤・時計解答欄のレイアウト定義。
 
-def typ_clock_face_defs
+# dial: 文字盤に書く数字の配列(1〜12 の一部)。ステージにより数字を減らす。
+def typ_clock_face_defs(dial = CLOCK_DIALS[DEFAULT_CLOCK_DIAL])
   <<~TYP
 
     // --- 時計盤(モノクロ / 長針・短針)---
@@ -29,10 +30,10 @@ def typ_clock_face_defs
                      stroke: tw + ink))
         }
 
-        // 数字 1-12
+        // 文字盤の数字(書く数字はステージごとに決まる)
         let nr = 0.67 * r     // 数字を置く円の半径
         let cell = 0.32 * r   // 数字用セルの一辺
-        for n in range(1, 13) {
+        for n in (#{dial.join(', ')},) {
           let p = pt(n * 30deg, nr)
           place(dx: p.at(0) - cell / 2, dy: p.at(1) - cell / 2,
             box(width: cell, height: cell,

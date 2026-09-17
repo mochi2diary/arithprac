@@ -93,7 +93,8 @@ TEXTS = {
       'S2-1-4' => 'たしざん筆算4', 'S2-1-5' => 'たしざん筆算5',
       'S2-2-1' => 'ひきざん筆算1', 'S2-2-2' => 'ひきざん筆算2', 'S2-2-3' => 'ひきざん筆算3',
       'S2-2-4' => 'ひきざん筆算4',
-      'S3-1-1' => 'よみ1', 'S3-1-2' => 'よみ2', 'S3-1-3' => 'よみ3', 'S3-1-4' => 'よみ4'
+      'S3-1-1' => 'よみ1', 'S3-1-2' => 'よみ2', 'S3-1-3' => 'よみ3', 'S3-1-4' => 'よみ4',
+      'S3-1-5' => 'よみ5', 'S3-1-6' => 'よみ6'
     }.freeze,
     # --- 使い方(--help)---
     usage:          '使い方: ruby arithprac.rb [options]',
@@ -178,7 +179,8 @@ TEXTS = {
       'S2-2-1' => 'Column Sub 1', 'S2-2-2' => 'Column Sub 2', 'S2-2-3' => 'Column Sub 3',
       'S2-2-4' => 'Column Sub 4',
       'S3-1-1' => 'Clock Reading 1', 'S3-1-2' => 'Clock Reading 2',
-      'S3-1-3' => 'Clock Reading 3', 'S3-1-4' => 'Clock Reading 4'
+      'S3-1-3' => 'Clock Reading 3', 'S3-1-4' => 'Clock Reading 4',
+      'S3-1-5' => 'Clock Reading 5', 'S3-1-6' => 'Clock Reading 6'
     }.freeze,
     # --- 使い方(--help)---
     usage:          'Usage: ruby arithprac.rb [options]',
