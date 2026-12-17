@@ -90,7 +90,7 @@ TEXTS = {
       'S1-5-1' => 'たしひき暗算1',
       'S1-8-1' => '小数かけざん暗算1',
       'S2-1-1' => 'たしざん筆算1', 'S2-1-2' => 'たしざん筆算2', 'S2-1-3' => 'たしざん筆算3',
-      'S2-1-4' => 'たしざん筆算4', 'S2-1-5' => 'たしざん筆算5',
+      'S2-1-4' => 'たしざん筆算4', 'S2-1-5' => 'たしざん筆算5', 'S2-1-6' => 'たしざん筆算6',
       'S2-2-1' => 'ひきざん筆算1', 'S2-2-2' => 'ひきざん筆算2', 'S2-2-3' => 'ひきざん筆算3',
       'S2-2-4' => 'ひきざん筆算4',
       'S3-1-1' => 'よみ1', 'S3-1-2' => 'よみ2', 'S3-1-3' => 'よみ3', 'S3-1-4' => 'よみ4',
@@ -106,8 +106,9 @@ TEXTS = {
                     "#{DEFAULT_CLOCK_REGIONS})",
     opt_pattern:    'パターン名(例: P1-1-1)。複数指定可。--stage を無視。',
     opt_ratio:      'パターンの混合比率(--pattern と同数)。合計 1 に正規化。',
-    opt_scale:      '文字・解答欄サイズ small/medium/large/onesmall(既定 small)。' \
-                    'onesmall は暗算のみの 1 列レイアウト。時計では使わない。--stage 指定時は無視。',
+    opt_scale:      '文字・解答欄サイズ small/medium/large/onesmall/huge(既定 small)。' \
+                    'onesmall は暗算のみの 1 列レイアウト。huge は筆算のみ。時計では使わない。' \
+                    '--stage 指定時は無視。',
     opt_output:     "出力ファイル名(.pdf)。不正な拡張子なら #{BASENAME}.pdf を使用。",
     opt_seed:       '乱数シード(再現用)',
     opt_lang:       "使用言語 #{LANGS.join('/')}(既定 #{DEFAULT_LANG})",
@@ -129,6 +130,7 @@ TEXTS = {
     err_pages:        'エラー: --pages は 1 以上を指定してください(指定: %{v})。',
     err_scale:        'エラー: --scale は %{list} のいずれかを指定してください(指定: %{v})。',
     err_scale_oneline: 'エラー: --scale %{scale}(1 列レイアウト)は暗算(P1-x-x/P3-x-x)のみで使用できます。',
+    err_scale_column: 'エラー: --scale %{scale} は筆算(P2-x-x)のみで使用できます。',
     err_stage:        "エラー: ステージ '%{v}' は存在しません(一覧は --stage-list)。",
     err_pattern_unknown: 'エラー: パターンが存在しません: %{list}',
     err_pattern_forms:   'エラー: 暗算(P1-x-x/P3-x-x)・筆算(P2-x-x)・時計(P4-x-x)のパターンは同時に指定できません。',
@@ -175,7 +177,7 @@ TEXTS = {
       'S1-5-1' => 'Mental Add & Sub 1',
       'S1-8-1' => 'Mental Decimal Mul 1',
       'S2-1-1' => 'Column Add 1', 'S2-1-2' => 'Column Add 2', 'S2-1-3' => 'Column Add 3',
-      'S2-1-4' => 'Column Add 4', 'S2-1-5' => 'Column Add 5',
+      'S2-1-4' => 'Column Add 4', 'S2-1-5' => 'Column Add 5', 'S2-1-6' => 'Column Add 6',
       'S2-2-1' => 'Column Sub 1', 'S2-2-2' => 'Column Sub 2', 'S2-2-3' => 'Column Sub 3',
       'S2-2-4' => 'Column Sub 4',
       'S3-1-1' => 'Clock Reading 1', 'S3-1-2' => 'Clock Reading 2',
@@ -192,8 +194,9 @@ TEXTS = {
                     "#{DEFAULT_CLOCK_REGIONS})",
     opt_pattern:    'Pattern name (e.g. P1-1-1). Repeatable. Ignores --stage.',
     opt_ratio:      'Mix ratio of the patterns (as many as --pattern). Normalized to sum 1.',
-    opt_scale:      'Text and answer box size: small/medium/large/onesmall (default small). ' \
-                    'onesmall is the one-column layout for mental only; not used for clock. Ignored with --stage.',
+    opt_scale:      'Text and answer box size: small/medium/large/onesmall/huge (default small). ' \
+                    'onesmall is the one-column layout for mental only; huge is for column only; ' \
+                    'not used for clock. Ignored with --stage.',
     opt_output:     "Output file name (.pdf). #{BASENAME}.pdf is used for any other extension.",
     opt_seed:       'Random seed (for reproducible output)',
     opt_lang:       "Language #{LANGS.join('/')} (default #{DEFAULT_LANG})",
@@ -218,6 +221,7 @@ TEXTS = {
     err_scale:        'Error: --scale must be one of %{list} (given: %{v}).',
     err_scale_oneline: 'Error: --scale %{scale} (one-column layout) can be used only for mental patterns ' \
                        '(P1-x-x/P3-x-x).',
+    err_scale_column: 'Error: --scale %{scale} can be used only for column patterns (P2-x-x).',
     err_stage:        "Error: stage '%{v}' does not exist (see --stage-list).",
     err_pattern_unknown: 'Error: no such pattern: %{list}',
     err_pattern_forms:   'Error: mental (P1-x-x/P3-x-x), column (P2-x-x) and clock (P4-x-x) patterns ' \

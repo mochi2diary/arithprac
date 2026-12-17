@@ -189,6 +189,7 @@ elsif !options[:patterns].empty?
 
   scale = scale_opt || DEFAULT_SCALE
   abort t(:err_scale_oneline, scale: scale) if form != :mental && oneline?(scale)
+  abort t(:err_scale_column, scale: scale) if form == :mental && column_only?(scale)
   warn t(:warn_clock_scale) if form == :clock && scale_opt
 
   hist = new_history(variety: form == :column)

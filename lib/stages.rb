@@ -51,6 +51,8 @@ STAGES = {
                 entries: [[%w[P2-1-4], 1], [%w[P2-1-5], 3], [%w[P2-1-6], 8]] },
   'S2-1-5' => { scale: :large, constraints: CONSTR_TENS_ZERO_ONE,
                 entries: [[%w[P2-1-7], 1], [%w[P2-1-8], 5], [%w[P2-1-9], 6]] },
+  'S2-1-6' => { scale: :huge, constraints: CONSTR_A_TENS_ONE,
+                entries: [[%w[P2-1-1], 3], [%w[P2-1-3], 6]] },
   'S2-2-1' => { scale: :large, constraints: CONSTR_SUB_UNITS,
                 entries: [[%w[P2-2-1], 12]] },
   'S2-2-2' => { scale: :large, constraints: CONSTR_SUB_UNITS,

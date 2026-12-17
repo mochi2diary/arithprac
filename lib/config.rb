@@ -16,7 +16,7 @@ COLUMN_DIGIT_FONT = 'BIZ UDGothic'
 BASENAME         = 'arithprac'
 
 # 筆算・時計のリージョン分割形 { 問題数(= リージョン数) => [縦の個数(行), 横の個数(列)] }
-REGION_SHAPES = { 12 => [4, 3], 8 => [4, 2], 6 => [3, 2], 4 => [2, 2], 1 => [1, 1] }.freeze
+REGION_SHAPES = { 12 => [4, 3], 9 => [3, 3], 8 => [4, 2], 6 => [3, 2], 4 => [2, 2], 1 => [1, 1] }.freeze
 
 # ページ下端のタグ(シード下位 16bit の 16 進 4 文字)。印刷後に問題と解答を対応づける。
 # 問題(A4 横)は切り離した A5 の左下それぞれに、解答(A4 縦)は左下 1 箇所に入れる。
@@ -51,7 +51,9 @@ SCALES = {
   # ansrowgap 3pt は解答ブロック 4 行(= 24 回分)を A4 縦 1 ページに収めるため
   # (既定の 6pt では 4 行で 266mm となり、使える高さ約 265mm に収まらない)。
   onesmall: { inset_y: 3, exprfs: 12, boxw: 70, boxh: 9, oneline: true,
-              answ: 18, anscols: 6, ansrowgap: 3 }
+              answ: 18, anscols: 6, ansrowgap: 3 },
+  # 筆算専用のスケール(寸法は COLUMN_SCALES[:huge])。暗算の寸法は持たない。
+  huge:     { column_only: true }
 }.freeze
 DEFAULT_SCALE = :small
 ANSW_DEFAULT      = 12  # 解答の欄幅(mm)。整数の答えは最大 4 桁(9801)で収まる。
@@ -62,6 +64,11 @@ ANSROWGAP_DEFAULT = 6   # 解答ブロックの行間(pt)
 # 1 列レイアウト(前半/後半に分けず、全問を上から下へ 1 列に並べる)か。
 def oneline?(scale)
   SCALES[scale][:oneline] ? true : false
+end
+
+# 筆算専用のスケール(暗算では使えない)か。
+def column_only?(scale)
+  SCALES[scale][:column_only] ? true : false
 end
 
 # 解答ページに横に並べる回数。1 列レイアウトは解答ブロックが細いため多く並べられる。
@@ -106,7 +113,9 @@ COLUMN_SCALES = {
   medium: { digw: 6,   digh_a: 9.6,  digh_b: 7.5, digfs: 16, ruleh: 0.5, rulethk: 0.7,
             rpad_x: 4,   rpad_top: 7 },
   large:  { digw: 6.9, digh_a: 10.8, digh_b: 9,   digfs: 18, ruleh: 0.5, rulethk: 0.8,
-            rpad_x: 4.8, rpad_top: 8 }
+            rpad_x: 4.8, rpad_top: 8 },
+  huge:   { digw: 8.4, digh_a: 13.2, digh_b: 11,  digfs: 22, ruleh: 0.5, rulethk: 1.0,
+            rpad_x: 5.6, rpad_top: 9 }
 }.freeze
 
 # 時計(よみ)のレイアウト。文字・盤面の大きさはリージョンに合わせて決まるため
