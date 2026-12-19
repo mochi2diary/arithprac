@@ -22,36 +22,46 @@ The MIT License applies to this program and to the arithmetic worksheets (PDF fi
 
 - Numbers you can count on one hand + numbers you can count on one hand
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-1-en.png" width="600"></details>
 - Sums within the number of fingers on both hands
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-2-en.png" width="600"></details>
 - 1 digit + 1 digit (with carrying)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-5-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-5-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-1-5-en.png" width="600"></details>
 
 ### Subtraction (mental)
 
 - Subtraction within the number of fingers on both hands
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-1-en.png" width="600"></details>
 - Subtraction with answers of 10 or less (with borrowing)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-2-2-en.png" width="600"></details>
 
 ### Addition and subtraction mixed (mental)
 
 - 1 digit + 1 digit (with carrying) / subtraction with answers of 10 or less (with borrowing)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-5-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-5-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-5-1-en.png" width="600"></details>
 
 ### Multiplication of decimals (mental)
 
 - Up to 2 digits × 1 digit
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-8-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-8-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-8-1-en.png" width="600"></details>
 
 ### Multiplication (mental)
 
 - Times tables (2×2 .. 9×9), in order; called "Kuku" in Japan
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-1-en.png" width="600"></details>
 - Within the times tables (2×2 .. 9×9), in random order
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-2-en.png" width="600"></details>
 - 2 digits × 2 digits (the digit 1 appears in only half of the problems)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-6-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-6-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s1-3-6-en.png" width="600"></details>
 
 ### Addition (column form)
 
@@ -59,14 +69,19 @@ I made these as an experiment, but I have a feeling the characters are too small
 
 - 2 digits + 1 digit (no carrying)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1-en.png" width="600"></details>
 - 2 digits + 1 digit (carrying into the tens place)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-2-en.png" width="600"></details>
 - 2 digits + 2 digits (carrying into the tens place, none into the hundreds place)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-3-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-3-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-3-en.png" width="600"></details>
 - Up to 3 digits + 2 digits (carrying into the tens and hundreds places, none into the thousands place)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-4-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-4-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-4-en.png" width="600"></details>
 - 3 digits + up to 3 digits (with carrying)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-5-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-5-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-5-en.png" width="600"></details>
 
 ### Subtraction (column form)
 
@@ -74,27 +89,37 @@ These, too, were made as an experiment...
 
 - 2 digits − 1 digit (no borrowing)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-1-en.png" width="600"></details>
 - 2 digits − 1 digit (with borrowing)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-2-en.png" width="600"></details>
 - Up to 3 digits − up to 3 digits (borrowing from the tens place)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-3-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-3-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-3-en.png" width="600"></details>
 - Up to 3 digits − up to 3 digits (borrowing from the hundreds and tens places)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-4-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-4-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-4-en.png" width="600"></details>
 
 ### Clock (reading)
 
 - On the hour only
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-1-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-1-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-1-en.png" width="600"></details>
 - Hours with 0/15/30/45 minutes
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-2-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-2-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-2-en.png" width="600"></details>
 - Hours with minutes in multiples of 5
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-3-en.png" width="600"></details>
 - Hours with any minutes
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-4-en.png" width="600"></details>
 - Hours with any minutes (only 3, 6, 9 and 12 on the dial)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-5-en.png" width="600"></details>
 - Hours with any minutes (only 12 on the dial)
     - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-en.png" width="600"></details>
 
 ## In closing
 
