@@ -65,6 +65,20 @@
 
 ### たしざん（筆算）
 
+1回分あたり9問のパターン。
+
+- 2桁 + 2桁 or 2桁 + 1桁 （繰り上がりなし）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6-prev.pdf)
+      <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6.png" width="600"></details>
+- 2桁 + 2桁 or 2桁 + 1桁 （繰り上がりあり，百の位への繰り上がりはなし）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7-prev.pdf)
+      <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7.png" width="600"></details>
+- 2桁 + 2桁 or 2桁 + 1桁 （繰り上がりあり，百の位への繰り上がりもあり）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8-prev.pdf)
+      <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8.png" width="600"></details>
+
+1回分あたり12問のパターン。
+
 試しに作ってはみたものの，4歳児が書き込むには字が小さすぎる気がする（未確認）。
 
 - 2桁 + 1桁 （繰り上がりなし）

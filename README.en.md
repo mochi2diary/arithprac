@@ -65,6 +65,20 @@ The MIT License applies to this program and to the arithmetic worksheets (PDF fi
 
 ### Addition (column form)
 
+Patterns with 9 problems per set.
+
+- 2 digits + 2 digits or 2 digits + 1 digit (no carrying)
+    - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-6-en.png" width="600"></details>
+- 2 digits + 2 digits or 2 digits + 1 digit (with carrying, none into the hundreds place)
+    - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-7-en.png" width="600"></details>
+- 2 digits + 2 digits or 2 digits + 1 digit (with carrying, including into the hundreds place)
+    - [Latest](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8-en.pdf) [Previous](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8-en-prev.pdf)
+      <details><summary>Sample</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-8-en.png" width="600"></details>
+
+Patterns with 12 problems per set.
+
 I made these as an experiment, but I have a feeling the characters are too small for a four-year-old to write in (unconfirmed).
 
 - 2 digits + 1 digit (no carrying)
