@@ -114,8 +114,8 @@ COLUMN_SCALES = {
             rpad_x: 4,   rpad_top: 7 },
   large:  { digw: 6.9, digh_a: 10.8, digh_b: 9,   digfs: 18, ruleh: 0.5, rulethk: 0.8,
             rpad_x: 4.8, rpad_top: 8 },
-  huge:   { digw: 8.4, digh_a: 13.2, digh_b: 11,  digfs: 22, ruleh: 0.5, rulethk: 1.0,
-            rpad_x: 5.6, rpad_top: 9 }
+  huge:   { digw: 10.5, digh_a: 16.8, digh_b: 14, digfs: 28, ruleh: 0.5, rulethk: 1.2,
+            rpad_x: 4.5, rpad_top: 9 }
 }.freeze
 
 # 時計(よみ)のレイアウト。文字・盤面の大きさはリージョンに合わせて決まるため
