@@ -10,20 +10,23 @@ UNIQUE_ATTEMPTS = 500
 
 # パターン ID から 1 問生成。{a:, b:, op:, ans:, pid:} を返す。
 # pid は差し替え時に同一パターンで再生成するために保持する。
-# 時計(:read)は a =「じ」・b =「ふん」で、解答は文字列(例: 3 じ 30 ふん)になる。
-# minute は「ふん」を問うかどうか(解答欄に「ふん」を出すかの判断に使う)。
+# 時計(:read)は a =「じ」・b =「ふん」・s =「びょう」で、解答は文字列(例: 3 じ 30 ふん)
+# または 2 行に分ける答えの行の配列になる。minute / sec_hand / second はパターンの属性
+# (「ふん」を問うか・秒針を描くか・「びょう」を問うか)で、紙面の組み方に使う。
 def gen_problem(pid)
   pat = PATTERNS[pid.upcase]
-  a, b = pat[:gen].call
+  a, b, s = pat[:gen].call
   op = pat[:op]
   ans = case op
         when :add then a + b
         when :sub then a - b
         when :mul then a * b
-        when :read then clock_answer(a, b, pat[:minute])
+        when :read then clock_answer(a, b, s, pat)
         end
   prob = { a: a, b: b, op: op, ans: ans, pid: pat[:id] }
-  op == :read ? prob.merge(minute: pat[:minute]) : prob
+  return prob unless op == :read
+
+  prob.merge(s: s, minute: pat[:minute], sec_hand: pat[:sec_hand], second: pat[:second])
 end
 
 # 被演算数(a, b)に含まれる数字 '1' の個数。
@@ -47,7 +50,7 @@ VARIETY_LEVELS = %i[strict recent_key in_set_near in_set key any].freeze
 PLAIN_LEVELS   = %i[key any].freeze
 
 # 出題履歴を作る。
-#   keys   : 回内で既出の問題キー([a, b, op])→ 出現数
+#   keys   : 回内で既出の問題キー([a, b, op, s])→ 出現数
 #   values : 回内で既出の被演算数の値 → 出現数
 #   recent : 直近 RECENT_SETS 回分の [問題キー配列, 数値配列](古い順)
 #   variety: 真なら数値の使い回しと直近の回との重複も避ける。候補が数十通り
@@ -56,8 +59,9 @@ def new_history(variety: false)
   { keys: Hash.new(0), values: Hash.new(0), recent: [], variety: variety }
 end
 
+# 時計の「びょう」(s)も含める(時計以外は nil)。
 def prob_key(prob)
-  [prob[:a], prob[:b], prob[:op]]
+  [prob[:a], prob[:b], prob[:op], prob[:s]]
 end
 
 # 数値の使い回しを見る対象。1 桁の数は候補が 9 通りしかなく、繰り返しても

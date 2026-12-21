@@ -2,16 +2,16 @@
 
 # Typst 生成: 解答ページのレイアウト定義。
 
-def typ_answer_defs(scale, form)
+# two_line: 2 行に分けて書く答え(日本語で「びょう」を問う時計の問題)があるか。
+# あれば、1 問の中の行間を詰め、問題と問題のあいだを空けて、2 行目がどの問題の
+# 答えかを取り違えないようにする(無ければ従来と同じ組み方)。
+def typ_answer_defs(scale, form, two_line = false)
   <<~TYP
 
     // 解答 1 問分(番号・答えの 2 セル)。番号は左揃え、答えは右揃え。
     // これにより「枠左線↔番号」「点線↔右番号」「右答え↔枠右線」の隙間が
     // すべて等しく(#anspad + セル内側 2pt)なる。
-    #let anscell(it) = (
-      align(left)[#text(size: ansfs)[#it.n]],
-      align(right)[#text(size: ansfs)[#it.p]],
-    )
+    #{two_line ? typ_anscell_two_line : typ_anscell_one_line}
 
     // 解答セルの列幅(複数の回を横に並べるため詰めている)。
     #let ansnumw = #{ans_num_width(form)}mm   // 番号(丸数字)の欄幅
@@ -19,7 +19,7 @@ def typ_answer_defs(scale, form)
 
     // 解答の 1 列。番号(左揃え)・答え(右揃え)。
     #let ansminicol(items) = table(
-      columns: (ansnumw, answ), stroke: none, inset: (x: 2pt, y: 1pt),
+      columns: (ansnumw, answ), stroke: none, inset: (x: 2pt, y: 1pt),#{two_line ? "\n  row-gutter: 3pt," : ''}
       ..items.map(it => anscell(it)).flatten())
 
     // 枠線・点線と数字の共通すき間。左右の外側と中央の点線まわりで同じ幅にする。
@@ -47,3 +47,27 @@ end
 # 問題ページ(A4 横。2 回分ずつ)。
 #   暗算(2 列): 前半 ln 問を左、残りを右に並べる。
 #   暗算(1 列)・筆算・時計: 1 回分をそのまま渡す。
+
+# 1 問分の解答セル(従来の 1 行の答え)。
+def typ_anscell_one_line
+  <<~TYP.chomp
+    #let anscell(it) = (
+      align(left)[#text(size: ansfs)[#it.n]],
+      align(right)[#text(size: ansfs)[#it.p]],
+    )
+  TYP
+end
+
+# 1 問分の解答セル(2 行に分けて書く答えがある紙面)。2 行目(q)は右揃えのまま
+# 1 行目の下に置き、1 問の中の行間は詰める。番号は 1 行目の高さにそろえる。
+def typ_anscell_two_line
+  <<~'TYP'.chomp
+    #let anscell(it) = (
+      align(left + top)[#text(size: ansfs)[#it.n]],
+      align(right)[
+        #set par(leading: 0.3em)
+        #text(size: ansfs)[#it.p#if it.q != "" [ \ #it.q]]
+      ],
+    )
+  TYP
+end

@@ -74,10 +74,14 @@ TEXTS = {
     # 「0 じ」は「12 じ」とも読めるため併記する。
     clock_hour_unit: 'じ',
     clock_min_unit:  'ふん',
+    clock_sec_unit:  'びょう',
     clock_h0:        '0 じ(12 じ)',  # 0 時の「じ」の部分
     clock_h:         '%{h} じ',      # 「じ」の部分(0 時以外)
     clock_only:      '%{h}',         # 「ふん」を問わないとき
     clock_hm:        '%{h} %{m} ふん',
+    clock_s:         '%{s} びょう',  # 秒針のあるとき、解答ページで 2 行目に書く部分
+    clock_s0:        '0',            # 0 びょう に固定のとき、解答欄の「びょう」に印字する数
+    clock_digital:   false,          # 秒針のあるパターンもデジタル表記にしない
     numbers:         nil,            # 数字はそのまま書く(英単語にしない)
     clock_min_oh:    nil,            # 1 桁のふんも数字をそのまま書く
     # --- ステージのサブタイトル ---
@@ -95,7 +99,7 @@ TEXTS = {
       'S2-2-1' => 'ひきざん筆算1', 'S2-2-2' => 'ひきざん筆算2', 'S2-2-3' => 'ひきざん筆算3',
       'S2-2-4' => 'ひきざん筆算4',
       'S3-1-1' => 'よみ1', 'S3-1-2' => 'よみ2', 'S3-1-3' => 'よみ3', 'S3-1-4' => 'よみ4',
-      'S3-1-5' => 'よみ5', 'S3-1-6' => 'よみ6'
+      'S3-1-5' => 'よみ5', 'S3-1-6' => 'よみ6', 'S3-1-7' => 'よみ7', 'S3-1-8' => 'よみ8'
     }.freeze,
     # --- 使い方(--help)---
     usage:          '使い方: ruby arithprac.rb [options]',
@@ -165,6 +169,12 @@ TEXTS = {
     clock_h:         '%{h}',         # 「じ」の部分(0 時以外)
     clock_only:      "%{h} o'clock", # 「ふん」を問わないとき
     clock_hm:        '%{h} %{m}',
+    # 秒針のあるパターン(P4-1-5 / P4-1-6)は、英語圏の教材にならいデジタル表記で書く。
+    # 解答欄は「It is」「．」を置かず、下線を全角コロンで区切って並べる。
+    clock_digital:   true,
+    clock_dhms:      '%{h}:%{m}:%{s}',
+    clock_s0:        '00',           # 0 びょう に固定のとき、秒の下線に印字する数
+    clock_colon:     '：',
     numbers:         EN_NUMBERS,     # 数字は英単語で書く
     clock_min_oh:    'oh %{m}',      # 1 桁のふん(例: 3 じ 5 ふん → three oh five)
     # --- ステージのサブタイトル ---
@@ -184,7 +194,8 @@ TEXTS = {
       'S2-2-4' => 'Column Sub 4',
       'S3-1-1' => 'Clock Reading 1', 'S3-1-2' => 'Clock Reading 2',
       'S3-1-3' => 'Clock Reading 3', 'S3-1-4' => 'Clock Reading 4',
-      'S3-1-5' => 'Clock Reading 5', 'S3-1-6' => 'Clock Reading 6'
+      'S3-1-5' => 'Clock Reading 5', 'S3-1-6' => 'Clock Reading 6',
+      'S3-1-7' => 'Clock Reading 7', 'S3-1-8' => 'Clock Reading 8'
     }.freeze,
     # --- 使い方(--help)---
     usage:          'Usage: ruby arithprac.rb [options]',

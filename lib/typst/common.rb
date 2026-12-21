@@ -29,8 +29,12 @@ def typ_problems(items, kind = :mental)
     when :oneline
       %{(n: "#{circled(p[:n])}", expr: "#{prob_expr(p)}")}
     when :clock
-      # 時計は「じ」(h)・「ふん」(m)と、解答欄に「ふん」を出すか(showmin)を渡す。
-      %{(n: "#{circled(p[:n])}", h: #{p[:a]}, m: #{p[:b]}, showmin: #{p[:minute]})}
+      # 時計は「じ」(h)・「ふん」(m)・「びょう」(s)と、解答欄に「ふん」「びょう」の欄を
+      # 設けるか(showmin / showsec)、「びょう」に 0 を印字しておくか(secgiven)、
+      # 秒針を描くか(sechand)を渡す。「びょう」の欄は秒針のある問題に設ける。
+      %{(n: "#{circled(p[:n])}", h: #{p[:a]}, m: #{p[:b]}, s: #{p[:s]}, } +
+        %{showmin: #{p[:minute]}, showsec: #{p[:sec_hand]}, } +
+        %{secgiven: #{p[:sec_hand] && !p[:second]}, sechand: #{p[:sec_hand]})}
     else
       %{(n: "#{circled(p[:n])}", a: "#{dec_str(p[:a])}", b: "#{dec_str(p[:b])}", op: "#{OP_SYM[p[:op]]}")}
     end
@@ -38,13 +42,34 @@ def typ_problems(items, kind = :mental)
 end
 
 # 解答の表示文字列。時計の解答は文字列(例: 3 じ 30 ふん)、それ以外は数値。
+# 2 行に分けて書く答え(行の配列)は、その 1 行目。
 def ans_str(prob)
-  prob[:ans].is_a?(String) ? prob[:ans] : dec_str(prob[:ans])
+  ans = prob[:ans]
+  return ans.first if ans.is_a?(Array)
+
+  ans.is_a?(String) ? ans : dec_str(ans)
 end
 
-# 解答テーブルのセル配列
+# 2 行に分けて書く答えの 2 行目(1 行の答えは空文字)。
+def ans_str2(prob)
+  prob[:ans].is_a?(Array) ? prob[:ans][1] : ''
+end
+
+# 解答を 2 行に分けて書く問題があるか(日本語で秒針のある時計の問題)。
+def two_line_answers?(sets)
+  sets.any? { |set| set.any? { |p| p[:ans].is_a?(Array) } }
+end
+
+# 2 段の解答欄を使う問題があるか(日本語で秒針のある時計の問題)。
+def tall_clock_box?(sets)
+  clock_tall_box? && sets.any? { |set| set.any? { |p| p[:sec_hand] } }
+end
+
+# 解答テーブルのセル配列。q は 2 行目(1 行の答えは空文字)。
 def typ_answers(items)
-  '(' + items.map { |p| %{(n: "#{circled(p[:n])}", p: "#{ans_str(p)}")} }.join(', ') + ',)'
+  '(' + items.map { |p|
+    %{(n: "#{circled(p[:n])}", p: "#{ans_str(p)}", q: "#{ans_str2(p)}")}
+  }.join(', ') + ',)'
 end
 
 # 暗算・筆算で共通の前文(フォント・見出し・切り取り線・A4 横 1 ページの組み方)。
@@ -148,10 +173,11 @@ def build_typst(sets, num, title_text, stage_name, scale, form, tag,
   out << typ_preamble(title_text, stage_name, form, tag)
   out << case form
          when :column then typ_column_defs(scale) + typ_region_defs(num)
-         when :clock  then typ_clock_face_defs(dial) + typ_clock_defs + typ_region_defs(num)
+         when :clock  then typ_clock_face_defs(dial) + typ_clock_defs(tall_clock_box?(sets)) +
+                           typ_region_defs(num)
          else typ_mental_defs(scale)
          end
-  out << typ_answer_defs(scale, form)
+  out << typ_answer_defs(scale, form, two_line_answers?(sets))
   out << <<~TYP
 
     // ================= 問題(A4 横) =================

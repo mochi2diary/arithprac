@@ -87,3 +87,31 @@ CONSTR_SUB_LOW2 = (CONSTR_SIMILAR + [[COST_B_LOW_ZERO, 1], [COST_ANS_UNITS_ZERO,
 # (「ふん」が違っても同じ「じ」は出さない、およびその逆)。
 CONSTR_CLOCK = [[dup_cost(->(p) { p[:a] }), 0], [dup_cost(->(p) { p[:b] }), 0]].freeze
 
+# 鍵 key(配列を返す)が 1 回内の他の問題と 1 つでも共通するときに正となるコスト関数を
+# 作る。dup_cost の「一致」を「共通部分がある」に広げたもの(後から出たほうに 1)。
+def overlap_cost(key)
+  lambda do |p, set|
+    set.count do |q|
+      q[:n] != p[:n] && !(key.call(q) & key.call(p)).empty? && (p[:n].nil? || q[:n] < p[:n])
+    end
+  end
+end
+
+# 「ふん」「びょう」の値 v が属するレンジ(5 刻み。0〜5 を 0、55〜0 を 11 とする)。
+# 5 の倍数は両隣のレンジに属する(例: 5 は 0〜5 と 5〜10、0 は 55〜0 と 0〜5)。
+def clock_ranges(v)
+  (v % 5).zero? ? [(v / 5 - 1) % 12, v / 5 % 12] : [v / 5]
+end
+
+# 1 問の「ふん」「びょう」が属するレンジの集合。「びょう」は問うもの(P4-1-6)のみ数え、
+# 0 びょう に固定のパターン(P4-1-5)の「びょう」は数えない。1 問の中で「ふん」と
+# 「びょう」が同じレンジでもよい(集合にまとめるため、1 問の中では重複を見ない)。
+CLOCK_MS_RANGES = lambda do |p|
+  vals = p[:second] ? [p[:b], p[:s]] : [p[:b]]
+  vals.flat_map { |v| clock_ranges(v) }.uniq
+end
+
+# 秒針のある時計ステージ(よみ8)の制約セット。1 回内で同じ「じ」を出さず、
+# 「ふん」「びょう」のレンジが他の問題と重ならないようにする。
+CONSTR_CLOCK_SEC = [[dup_cost(->(p) { p[:a] }), 0], [overlap_cost(CLOCK_MS_RANGES), 0]].freeze
+

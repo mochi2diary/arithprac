@@ -79,8 +79,6 @@
 
 1回分あたり12問のパターン。
 
-試しに作ってはみたものの，4歳児が書き込むには字が小さすぎる気がする（未確認）。
-
 - 2桁 + 1桁 （繰り上がりなし）
     - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1-prev.pdf)
       <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s2-1-1.png" width="600"></details>
@@ -99,7 +97,7 @@
 
 ### ひきざん（筆算）
 
-こちらも試しに作ってはみたものの…
+1回分あたり12問のパターン。
 
 - 2桁 - 1桁 （繰り下がりなし）
     - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-1.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s2-2-1-prev.pdf)
@@ -134,6 +132,12 @@
 - ○時○○分（文字盤の数字は12のみ）
     - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6-prev.pdf)
       <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-6.png" width="600"></details>
+- ○時○○分（文字盤の数字なし）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-7.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-7-prev.pdf)
+      <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-7.png" width="600"></details>
+- ○時○○分○○秒（秒針あり）
+    - [最新ファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-8.pdf) [1つ前のファイル](https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-8-prev.pdf)
+      <details><summary>サンプル画像</summary><img src="https://github.com/mochi2diary/arithprac/releases/download/latest/s3-1-8.png" width="600"></details>
 
 ## おわりに
 

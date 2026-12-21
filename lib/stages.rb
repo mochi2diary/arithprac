@@ -77,11 +77,16 @@ STAGES = {
                 entries: [[%w[P4-1-2], 1], [%w[P4-1-3], 3]] },
   'S3-1-4' => { scale: :small, constraints: CONSTR_CLOCK,
                 entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
-  # よみ5・よみ6 は出題はよみ4 と同じで、文字盤の数字だけを減らす(dial)。
+  # よみ5〜よみ7 は出題はよみ4 と同じで、文字盤の数字だけを減らす(dial)。
   'S3-1-5' => { scale: :small, constraints: CONSTR_CLOCK, dial: :quarter,
                 entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
   'S3-1-6' => { scale: :small, constraints: CONSTR_CLOCK, dial: :twelve,
-                entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] }
+                entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
+  'S3-1-7' => { scale: :small, constraints: CONSTR_CLOCK, dial: :none,
+                entries: [[%w[P4-1-1 P4-1-2 P4-1-3], 1], [%w[P4-1-4], 3]] },
+  # よみ8 は秒針を読む。文字盤には数字を書かない。
+  'S3-1-8' => { scale: :small, constraints: CONSTR_CLOCK_SEC, dial: :none,
+                entries: [[%w[P4-1-5], 1], [%w[P4-1-6], 3]] }
 }.freeze
 
 def stage_num(stage)
